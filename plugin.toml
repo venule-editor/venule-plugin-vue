@@ -1,0 +1,69 @@
+name = "venule-vue"
+version = "0.1.0"
+about = "Vue for Venule: colours, the language server with TypeScript, new components and snippets"
+api = 1
+
+# A project is the nearest folder with one of these. The tools come first, as a package of a
+# workspace may leave them to the folder above.
+root = [
+  "node_modules/.bin/prettier", "node_modules/.bin/biome", "node_modules/.bin/eslint", "pnpm-workspace.yaml",
+  "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "bun.lock", "bun.lockb", ".git",
+]
+
+[[language]]
+name = "vue"
+files = ["*.vue"]
+syntax = "syntax/vue.toml"
+ink = "green"
+comment = "<!-- -->"
+tags = true
+
+[[server]]
+name = "vue"
+program = "vue-language-server"
+args = ["--stdio"]
+languages = { vue = "vue" }
+root = [
+  "pnpm-workspace.yaml", "pnpm-lock.yaml", "yarn.lock", "bun.lock", "bun.lockb", "package-lock.json", "package.json",
+  "tsconfig.json", "jsconfig.json", ".git",
+]
+install = "npm install -g @vue/language-server typescript-language-server typescript@6"
+
+# Vue's server leaves the types to TypeScript's. This is the one of venule-js, with Vue added.
+[[server]]
+name = "typescript"
+with = "vue"
+program = "typescript-language-server"
+args = ["--stdio"]
+languages = { vue = "vue" }
+root = [
+  "pnpm-workspace.yaml", "pnpm-lock.yaml", "yarn.lock", "bun.lock", "bun.lockb", "package-lock.json", "package.json",
+  "tsconfig.json", "jsconfig.json", ".git",
+]
+install = "npm install -g typescript-language-server typescript@6"
+options = { plugins = [{ name = "@vue/typescript-plugin", location = "{package of vue-language-server}", languages = ["vue"] }] }
+
+[[formatter]]
+program = "node_modules/.bin/prettier"
+args = ["--stdin-filepath", "{file}"]
+languages = ["vue"]
+config = ["node_modules/.bin/prettier"]
+
+[[command]]
+title = "New component"
+name = "component"
+menu = "an"
+hint = "new component"
+languages = ["vue"]
+run = "new_component"
+
+[[command]]
+title = "Go to the next block: script, template, style"
+menu = "aj"
+hint = "next block"
+languages = ["vue"]
+run = "next_block"
+
+[[snippets]]
+file = "snippets/vue.toml"
+languages = ["vue"]

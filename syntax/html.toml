@@ -1,0 +1,77 @@
+# Colours for HTML, on top of the ones for what is in <script> and <style>. How this file works is
+# described in Venule's docs/plugins.md. js.toml and css.toml are copies of the ones in
+# venule-plugin-js and venule-plugin-css.
+base = "js.toml"
+
+[[context]]
+name = "html"
+rules = [
+  { at = "<!--", enter = "html comment", ink = "dim", face = "italic" },
+  { at = "<!", enter = "html doctype", ink = "dim" },
+  { at = "<script", enter = "html script", ink = "blue" },
+  { at = "<style", enter = "html style", ink = "blue" },
+  { at = "</", word = true, enter = "html tag", ink = "blue" },
+  { at = "<", word = true, enter = "html tag", ink = "blue" },
+  { at = "&#", word = true, ink = "pink" },
+  { at = "&", word = true, ink = "pink" },
+]
+letters = "-"
+
+[[context]]
+name = "html comment"
+ink = "dim"
+face = "italic"
+end = "-->"
+
+[[context]]
+name = "html doctype"
+ink = "dim"
+end = ">"
+
+[[context]]
+name = "html tag"
+tag = true
+letters = "-:."
+ink = "yellow"
+end = ">"
+end_ink = "blue"
+marks = "sub"
+rules = [
+  { at = '"', enter = "html double", ink = "green" },
+  { at = "'", enter = "html single", ink = "green" },
+]
+
+# After these tags comes something else than HTML.
+[[context]]
+name = "html script"
+letters = "-:."
+ink = "yellow"
+marks = "sub"
+rules = [
+  { at = "/>", leave = true, ink = "blue" },
+  { at = ">", leave = true, enter = "js", ink = "blue" },
+  { at = '"', enter = "html double", ink = "green" },
+  { at = "'", enter = "html single", ink = "green" },
+]
+
+[[context]]
+name = "html style"
+letters = "-:."
+ink = "yellow"
+marks = "sub"
+rules = [
+  { at = "/>", leave = true, ink = "blue" },
+  { at = ">", leave = true, enter = "css", ink = "blue" },
+  { at = '"', enter = "html double", ink = "green" },
+  { at = "'", enter = "html single", ink = "green" },
+]
+
+# Values of attributes, which may go on in the next line.
+[[context]]
+name = "html double"
+ink = "green"
+end = '"'
+[[context]]
+name = "html single"
+ink = "green"
+end = "'"

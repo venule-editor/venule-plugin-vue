@@ -1,0 +1,72 @@
+[vue]
+about = "component"
+text = '''
+<script setup lang="ts">
+$1
+</script>
+
+<template>
+  $0
+</template>'''
+
+[props]
+about = "defineProps"
+text = '''
+const ${1:props} = defineProps<{
+  $0
+}>()'''
+
+[emits]
+about = "defineEmits"
+text = '''
+const emit = defineEmits<{
+  ${1:change}: [$2]
+}>()$0'''
+
+[model]
+about = "defineModel"
+text = "const ${1:model} = defineModel<${2:string}>()$0"
+
+[ref]
+about = "ref"
+text = "const ${1:name} = ref($2)$0"
+
+[comp]
+about = "computed"
+text = "const ${1:name} = computed(() => $0)"
+
+[watch]
+about = "watch"
+text = '''
+watch(${1:source}, (${2:value}) => {
+  $0
+})'''
+
+[mounted]
+about = "onMounted"
+text = '''
+onMounted(() => {
+  $0
+})'''
+
+[vfor]
+about = "v-for"
+text = 'v-for="${1:item} in ${2:items}" :key="$1.${3:id}"$0'
+
+[vif]
+about = "v-if"
+text = 'v-if="$1"$0'
+
+[slot]
+about = "content for a slot"
+text = '''
+<template #${1:default}="${2:{ item \}}">
+  $0
+</template>'''
+
+[style]
+about = "scoped style"
+text = '''
+<style scoped>
+$0
+</style>'''

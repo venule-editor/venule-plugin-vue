@@ -1,0 +1,58 @@
+[[test]]
+name = "a new component is imported where it is used"
+open = "src/views/Home.vue"
+keys = " anuser-card<Enter> fp"
+files = { "src/views/Home.vue" = "<script setup lang=\"ts\">\nimport { ref } from 'vue';\n\nconst a = ref(1);\n</script>\n" }
+[test.expect]
+text = "<script setup lang=\"ts\">\nimport { ref } from 'vue';\nimport UserCard from '../components/user-card.vue';\n\nconst a = ref(1);\n</script>\n"
+
+[[test]]
+name = "and has the same language"
+open = "src/App.vue"
+keys = " anUserCard<Enter>"
+files = { "src/App.vue" = "<script setup lang=\"ts\">\n</script>\n" }
+[test.expect]
+file = "src/components/UserCard.vue"
+text = "<script setup lang=\"ts\">\n</script>\n\n<template>\n  <div></div>\n</template>\n"
+message = "src/components/UserCard.vue is new, and src/App.vue imports it. :wa saves both"
+
+[[test]]
+name = "without a script setup it is only made"
+open = "src/components/a/B.vue"
+keys = " anC<Enter>"
+files = { "src/components/a/B.vue" = "<template>\n</template>\n" }
+[test.expect]
+file = "src/components/a/C.vue"
+message = "src/components/a/C.vue is new"
+
+[[test]]
+name = "from block to block and around"
+open = "a.vue:2"
+keys = " aj aj"
+files = { "a.vue" = "<script>\na\n</script>\n\n<template>\n  <p/>\n</template>\n\n<style>\n</style>\n" }
+[test.expect]
+cursor = "9:1"
+
+[[test]]
+name = "tags close themselves in the template only"
+open = "a.vue:3"
+keys = "A<Enter><lt>p @click=\"a > b\">x<Esc>ggjA<lt>number>()"
+files = { "a.vue" = "<script setup>\nconst a = ref\n</script><template>\n</template>\n" }
+[test.expect]
+text = "<script setup>\nconst a = ref<number>()\n</script><template>\n  <p @click=\"a > b\">x</p>\n</template>\n"
+
+[[test]]
+name = "comments follow the block"
+open = "a.vue:2"
+keys = "gcjjjgcjjjgc"
+files = { "a.vue" = "<script setup>\na\n</script>\n<template>\n<p/>\n</template>\n<style scoped>\np { top: 0 }\n</style>\n" }
+[test.expect]
+text = "<script setup>\n// a\n</script>\n<template>\n<!-- <p/> -->\n</template>\n<style scoped>\n/* p { top: 0 } */\n</style>\n"
+
+[[test]]
+name = "snippets"
+open = "a.vue"
+keys = "Avfor<Tab>row<Tab>rows<Tab><Tab>>"
+files = { "a.vue" = "<li \n" }
+[test.expect]
+text = "<li v-for=\"row in rows\" :key=\"row.id\"></li>\n"

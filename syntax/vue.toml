@@ -1,0 +1,145 @@
+# Colours for single-file components of Vue, on top of the ones for HTML.
+base = "html.toml"
+
+[[context]]
+name = "vue"
+letters = "-"
+rules = [
+  { at = "{{", enter = "vue code", ink = "mauve" },
+  { at = "<!--", enter = "html comment", ink = "dim", face = "italic" },
+  { at = "<script", enter = "html script", ink = "blue" },
+  { at = "<style", enter = "html style", ink = "blue" },
+  { at = "</", word = true, enter = "vue tag", ink = "blue" },
+  { at = "<", word = true, enter = "vue tag", ink = "blue" },
+  { at = "&#", word = true, ink = "pink" },
+  { at = "&", word = true, ink = "pink" },
+]
+
+[[context]]
+name = "vue tag"
+tag = true
+letters = "-:."
+ink = "yellow"
+end = ">"
+end_ink = "blue"
+marks = "sub"
+rules = [
+  { at = "v-", word = true, alone = true, leave = true, enter = "vue directive", ink = "mauve" },
+  { at = ":", word = true, leave = true, enter = "vue directive", ink = "mauve" },
+  { at = "@", word = true, leave = true, enter = "vue directive", ink = "mauve" },
+  { at = "#", word = true, leave = true, enter = "vue directive", ink = "mauve" },
+  { at = '"', enter = "html double", ink = "green" },
+  { at = "'", enter = "html single", ink = "green" },
+]
+
+# The same tag, right after `v-if`, `:class`, `@click` or `#item`: a value here is code. After a
+# space it is the other one again.
+[[context]]
+name = "vue directive"
+tag = true
+letters = "-:."
+ink = "mauve"
+end = ">"
+end_ink = "blue"
+marks = "sub"
+rules = [
+  { at = " ", leave = true, enter = "vue tag" },
+  { at = "\t", leave = true, enter = "vue tag" },
+  { at = '"', enter = "vue double", ink = "green" },
+  { at = "'", enter = "vue single", ink = "green" },
+]
+
+[[context]]
+name = "vue code"
+end = "}}"
+end_ink = "mauve"
+letters = "$"
+joins = ".:?"
+numbers = "peach"
+calls = "blue"
+types = "yellow"
+marks = "sub"
+rules = [
+  { at = "/*", enter = "comment", ink = "dim", face = "italic" },
+  { at = '"', enter = "double", ink = "green" },
+  { at = "'", enter = "single", ink = "green" },
+  { at = "`", enter = "js template", ink = "green" },
+  { at = "this", alone = true, ink = "red" },
+  { at = "super", alone = true, ink = "red" },
+  { at = "default", alone = true, ink = "mauve" },
+  { at = "=>", ink = "mauve" },
+  { at = "@", word = true, ink = "teal" },
+  { at = "{", enter = "js inserted", ink = "sub" },
+]
+[context.words]
+mauve = """
+abstract as asserts async await break case catch class const continue debugger declare default delete do else enum export
+extends finally for from function get if implements import in infer instanceof interface keyof let namespace new of
+override private protected public readonly return satisfies set static switch throw try typeof using var void while with
+yield
+"""
+yellow = "any bigint boolean never number object string symbol unknown"
+peach = "true false null undefined NaN Infinity"
+red = "arguments"
+
+[[context]]
+name = "vue double"
+end = '"'
+end_ink = "green"
+letters = "$"
+joins = ".:?"
+numbers = "peach"
+calls = "blue"
+types = "yellow"
+marks = "sub"
+rules = [
+  { at = "/*", enter = "comment", ink = "dim", face = "italic" },
+  { at = "'", enter = "single", ink = "green" },
+  { at = "`", enter = "js template", ink = "green" },
+  { at = "this", alone = true, ink = "red" },
+  { at = "super", alone = true, ink = "red" },
+  { at = "default", alone = true, ink = "mauve" },
+  { at = "=>", ink = "mauve" },
+  { at = "@", word = true, ink = "teal" },
+]
+[context.words]
+mauve = """
+abstract as asserts async await break case catch class const continue debugger declare default delete do else enum export
+extends finally for from function get if implements import in infer instanceof interface keyof let namespace new of
+override private protected public readonly return satisfies set static switch throw try typeof using var void while with
+yield
+"""
+yellow = "any bigint boolean never number object string symbol unknown"
+peach = "true false null undefined NaN Infinity"
+red = "arguments"
+
+[[context]]
+name = "vue single"
+end = "'"
+end_ink = "green"
+letters = "$"
+joins = ".:?"
+numbers = "peach"
+calls = "blue"
+types = "yellow"
+marks = "sub"
+rules = [
+  { at = "/*", enter = "comment", ink = "dim", face = "italic" },
+  { at = '"', enter = "double", ink = "green" },
+  { at = "`", enter = "js template", ink = "green" },
+  { at = "this", alone = true, ink = "red" },
+  { at = "super", alone = true, ink = "red" },
+  { at = "default", alone = true, ink = "mauve" },
+  { at = "=>", ink = "mauve" },
+  { at = "@", word = true, ink = "teal" },
+]
+[context.words]
+mauve = """
+abstract as asserts async await break case catch class const continue debugger declare default delete do else enum export
+extends finally for from function get if implements import in infer instanceof interface keyof let namespace new of
+override private protected public readonly return satisfies set static switch throw try typeof using var void while with
+yield
+"""
+yellow = "any bigint boolean never number object string symbol unknown"
+peach = "true false null undefined NaN Infinity"
+red = "arguments"

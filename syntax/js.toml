@@ -1,0 +1,149 @@
+# Colours for JavaScript and TypeScript, with JSX. How this file works is described in Venule's
+# docs/plugins.md. This is a copy of the one in venule-plugin-js, on top of css.toml.
+base = "css.toml"
+
+[[context]]
+name = "js"
+end = "</script>"
+end_ink = "blue"
+comment = "//"
+letters = "$"
+joins = ".:?"
+numbers = "peach"
+calls = "blue"
+types = "yellow"
+marks = "sub"
+rules = [
+  { at = "//", line = true, ink = "dim", face = "italic" },
+  { at = "/*", enter = "comment", ink = "dim", face = "italic" },
+  { at = '"', enter = "double", ink = "green" },
+  { at = "'", enter = "single", ink = "green" },
+  { at = "`", enter = "js template", ink = "green" },
+  { at = "</", word = true, enter = "js tag", ink = "blue" },
+  { at = "<", word = true, after = "(>,=?:&|{};[", enter = "js tag", ink = "blue" },
+  { at = "return <", word = true, alone = true, enter = "js tag", ink = "blue" },
+  { at = "return /", alone = true, enter = "js pattern", ink = "pink" },
+  { at = "/", after = "(,=:[!&|?{};+>", enter = "js pattern", ink = "pink" },
+  { at = "this", alone = true, ink = "red" },
+  { at = "super", alone = true, ink = "red" },
+  { at = "default", alone = true, ink = "mauve" },
+  { at = "=>", ink = "mauve" },
+  { at = "type", first = true, ink = "mauve" },
+  { at = "export type", first = true, ink = "mauve" },
+  { at = "import type", first = true, ink = "mauve" },
+  { at = "#!", first = true, line = true, ink = "dim" },
+  { at = "@", word = true, ink = "teal" },
+]
+[context.words]
+mauve = """
+abstract as asserts async await break case catch class const continue debugger declare default delete do else enum export
+extends finally for from function get if implements import in infer instanceof interface keyof let namespace new of
+override private protected public readonly return satisfies set static switch throw try typeof using var void while with
+yield
+"""
+yellow = "any bigint boolean never number object string symbol unknown"
+peach = "true false null undefined NaN Infinity"
+red = "arguments"
+
+# Between `${` and `}`, and in the braces of JSX.
+[[context]]
+name = "js inserted"
+end = "}"
+end_ink = "sub"
+comment = "//"
+letters = "$"
+joins = ".:?"
+numbers = "peach"
+calls = "blue"
+types = "yellow"
+marks = "sub"
+rules = [
+  { at = "//", line = true, ink = "dim", face = "italic" },
+  { at = "/*", enter = "comment", ink = "dim", face = "italic" },
+  { at = '"', enter = "double", ink = "green" },
+  { at = "'", enter = "single", ink = "green" },
+  { at = "`", enter = "js template", ink = "green" },
+  { at = "</", word = true, enter = "js tag", ink = "blue" },
+  { at = "<", word = true, after = "(>,=?:&|{};[", enter = "js tag", ink = "blue" },
+  { at = "return <", word = true, alone = true, enter = "js tag", ink = "blue" },
+  { at = "return /", alone = true, enter = "js pattern", ink = "pink" },
+  { at = "/", after = "(,=:[!&|?{};+>", enter = "js pattern", ink = "pink" },
+  { at = "this", alone = true, ink = "red" },
+  { at = "super", alone = true, ink = "red" },
+  { at = "default", alone = true, ink = "mauve" },
+  { at = "=>", ink = "mauve" },
+  { at = "type", first = true, ink = "mauve" },
+  { at = "export type", first = true, ink = "mauve" },
+  { at = "import type", first = true, ink = "mauve" },
+  { at = "#!", first = true, line = true, ink = "dim" },
+  { at = "@", word = true, ink = "teal" },
+  { at = "{", enter = "js inserted", ink = "sub" },
+]
+[context.words]
+mauve = """
+abstract as asserts async await break case catch class const continue debugger declare default delete do else enum export
+extends finally for from function get if implements import in infer instanceof interface keyof let namespace new of
+override private protected public readonly return satisfies set static switch throw try typeof using var void while with
+yield
+"""
+yellow = "any bigint boolean never number object string symbol unknown"
+peach = "true false null undefined NaN Infinity"
+red = "arguments"
+
+[[context]]
+name = "js template"
+ink = "green"
+end = "`"
+escape = '\'
+rules = [{ at = "${", enter = "js inserted", ink = "mauve" }]
+
+# A tag of JSX.
+[[context]]
+name = "js tag"
+tag = true
+letters = "-:."
+ink = "yellow"
+end = ">"
+end_ink = "blue"
+marks = "sub"
+rules = [
+  { at = "/*", enter = "comment", ink = "dim", face = "italic" },
+  { at = '"', enter = "double", ink = "green" },
+  { at = "'", enter = "single", ink = "green" },
+  { at = "{", enter = "js inserted", ink = "sub" },
+]
+
+[[context]]
+name = "js pattern"
+ink = "pink"
+end = "/"
+escape = '\'
+line = true
+rules = [{ at = "[", enter = "js pattern set", ink = "pink" }]
+
+[[context]]
+name = "js pattern set"
+ink = "pink"
+end = "]"
+escape = '\'
+line = true
+
+[[context]]
+name = "comment"
+ink = "dim"
+face = "italic"
+end = "*/"
+
+[[context]]
+name = "double"
+ink = "green"
+end = '"'
+escape = '\'
+line = true
+
+[[context]]
+name = "single"
+ink = "green"
+end = "'"
+escape = '\'
+line = true
